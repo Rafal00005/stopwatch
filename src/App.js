@@ -7,6 +7,7 @@ const App = () => {
 	const [timer, setTimer] = useState(null);
 
 	const start = () => {
+		if (timer) return;
 		const newTimer = setInterval(() => {
 			setTime((prevValue) => prevValue + 1);
 		}, 1);
@@ -32,21 +33,22 @@ const App = () => {
 
 	return (
 		<div className={styles.container}>
-			<h1 className={styles.title}>Stopwatch</h1>
-			<div className={styles.timeDisplay}>
-				<FormattedTime time={time} />
-			</div>
+			<div className={styles.box}>
+				<div className={styles.timeDisplay}>
+					<FormattedTime time={time} />
+				</div>
 
-			<div className={styles.buttons}>
-				<button className={styles.startBtn} onClick={start}>
-					Start
-				</button>
-				<button className={styles.stopBtn} onClick={stop}>
-					Stop
-				</button>
-				<button className={styles.resetBtn} onClick={reset}>
-					Reset
-				</button>
+				<div className={styles.buttons}>
+					<button className={styles.btn} onClick={start}>
+						Start
+					</button>
+					<button className={styles.btn} onClick={stop}>
+						Stop
+					</button>
+					<button className={styles.btn} onClick={reset}>
+						Reset
+					</button>
+				</div>
 			</div>
 		</div>
 	);
